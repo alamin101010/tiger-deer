@@ -265,7 +265,7 @@ export default function Home() {
                   style={{ x: tigerCurrentPos * scale }}
                 >
                   <motion.img
-                    src="/tiger.png"
+                    src="/tiger.gif"
                     alt="Tiger"
                     className="h-20 w-auto object-contain drop-shadow-xl"
                     animate={isPlaying ? {
@@ -282,7 +282,7 @@ export default function Home() {
                   style={{ x: deerCurrentPos * scale }}
                 >
                   <motion.img
-                    src="/deer.png"
+                    src="/deer.gif"
                     alt="Deer"
                     className="h-16 w-auto object-contain drop-shadow-xl"
                     animate={isPlaying ? {
