@@ -260,23 +260,38 @@ export default function Home() {
                 </div>
 
                 {/* Tiger */}
-                <motion.div 
-                  className="absolute bottom-8 w-8 h-8 flex items-center justify-center -ml-4"
+                <motion.div
+                  className="absolute bottom-8 flex items-end -ml-8"
                   style={{ x: tigerCurrentPos * scale }}
+                  animate={isPlaying ? {
+                    y: [0, -6, -2, -8, 0, -4, -1, -7, 0],
+                    rotate: [0, 1, -1, 2, 0, -2, 1, -1, 0],
+                  } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.55, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-8 h-8 text-primary" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zm0 0V3m0 18v-3m-6-6H3m18 0h-3m-3.5 3.5L16 16m-8-8 1.5 1.5M16 8l-1.5 1.5M8 16l1.5-1.5" />
-                  </svg>
+                  <img
+                    src="/tiger.png"
+                    alt="Tiger"
+                    className="h-16 w-auto object-contain drop-shadow-lg"
+                    style={{ transform: "scaleX(-1)" }}
+                  />
                 </motion.div>
 
                 {/* Deer */}
-                <motion.div 
-                  className="absolute bottom-8 w-6 h-6 flex items-center justify-center -ml-3"
+                <motion.div
+                  className="absolute bottom-8 flex items-end -ml-6"
                   style={{ x: deerCurrentPos * scale }}
+                  animate={isPlaying ? {
+                    y: [0, -9, -1, -11, 0, -7, -2, -10, 0],
+                    rotate: [0, -1, 1, -2, 0, 2, -1, 1, 0],
+                  } : { y: 0, rotate: 0 }}
+                  transition={{ duration: 0.42, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-6 h-6 text-secondary" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 14l2-2m0 0l2 2m-2-2v8m8-8l2-2m0 0l2 2m-2-2v8m-4-10a4 4 0 110-8 4 4 0 010 8z" />
-                  </svg>
+                  <img
+                    src="/deer.png"
+                    alt="Deer"
+                    className="h-14 w-auto object-contain drop-shadow-lg"
+                  />
                 </motion.div>
 
                 {/* Interception marker */}
