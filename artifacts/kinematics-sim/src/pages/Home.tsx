@@ -256,22 +256,30 @@ export default function Home() {
                 {/* Sky gradient layer */}
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, #0d0a05 0%, #1a1005 30%, #2a1a06 55%, #3a2808 75%, #4a3510 100%)" }} />
 
-                {/* Distant tree silhouettes */}
-                <svg className="absolute bottom-24 left-0 right-0 w-full" height="60" viewBox="0 0 800 60" preserveAspectRatio="none">
-                  <ellipse cx="60" cy="55" rx="28" ry="22" fill="#1a1005" />
-                  <rect x="57" y="38" width="6" height="20" fill="#1a1005" />
-                  <ellipse cx="140" cy="52" rx="20" ry="18" fill="#1c1206" />
-                  <rect x="137" y="36" width="6" height="18" fill="#1c1206" />
-                  <ellipse cx="250" cy="56" rx="32" ry="24" fill="#191004" />
-                  <rect x="246" y="36" width="8" height="22" fill="#191004" />
-                  <ellipse cx="380" cy="53" rx="24" ry="19" fill="#1a1005" />
-                  <rect x="377" y="36" width="6" height="19" fill="#1a1005" />
-                  <ellipse cx="490" cy="55" rx="26" ry="21" fill="#1c1206" />
-                  <rect x="487" y="37" width="6" height="20" fill="#1c1206" />
-                  <ellipse cx="620" cy="52" rx="30" ry="22" fill="#191004" />
-                  <rect x="617" y="33" width="7" height="21" fill="#191004" />
-                  <ellipse cx="740" cy="56" rx="22" ry="17" fill="#1a1005" />
-                  <rect x="737" y="41" width="6" height="17" fill="#1a1005" />
+                {/* Distant acacia tree silhouettes at horizon */}
+                <svg className="absolute left-0 right-0 w-full" style={{ bottom: "96px" }} height="80" viewBox="0 0 800 80" preserveAspectRatio="none">
+                  {/* Each acacia: trunk=rect from bottom, flat canopy=wide ellipse at top */}
+                  {/* Tree 1 */}
+                  <rect x="57" y="38" width="5" height="42" fill="#150e03" />
+                  <ellipse cx="59" cy="36" rx="30" ry="9" fill="#150e03" />
+                  {/* Tree 2 - smaller, further */}
+                  <rect x="147" y="50" width="3" height="30" fill="#120c02" opacity="0.7" />
+                  <ellipse cx="149" cy="48" rx="20" ry="6" fill="#120c02" opacity="0.7" />
+                  {/* Tree 3 */}
+                  <rect x="258" y="34" width="6" height="46" fill="#150e03" />
+                  <ellipse cx="261" cy="32" rx="36" ry="10" fill="#150e03" />
+                  {/* Tree 4 - smaller */}
+                  <rect x="388" y="52" width="3" height="28" fill="#130d02" opacity="0.65" />
+                  <ellipse cx="390" cy="50" rx="18" ry="6" fill="#130d02" opacity="0.65" />
+                  {/* Tree 5 */}
+                  <rect x="497" y="40" width="5" height="40" fill="#150e03" />
+                  <ellipse cx="499" cy="38" rx="28" ry="8" fill="#150e03" />
+                  {/* Tree 6 - large */}
+                  <rect x="628" y="30" width="7" height="50" fill="#140d03" />
+                  <ellipse cx="631" cy="28" rx="40" ry="11" fill="#140d03" />
+                  {/* Tree 7 - smaller */}
+                  <rect x="742" y="48" width="4" height="32" fill="#120c02" opacity="0.7" />
+                  <ellipse cx="744" cy="46" rx="22" ry="7" fill="#120c02" opacity="0.7" />
                 </svg>
 
                 {/* Ground — dusty savanna dirt */}
