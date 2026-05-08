@@ -261,36 +261,35 @@ export default function Home() {
 
                 {/* Tiger */}
                 <motion.div
-                  className="absolute bottom-8 flex items-end -ml-8"
+                  className="absolute bottom-8 flex items-end -ml-12"
                   style={{ x: tigerCurrentPos * scale }}
-                  animate={isPlaying ? {
-                    y: [0, -6, -2, -8, 0, -4, -1, -7, 0],
-                    rotate: [0, 1, -1, 2, 0, -2, 1, -1, 0],
-                  } : { y: 0, rotate: 0 }}
-                  transition={{ duration: 0.55, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <img
+                  <motion.img
                     src="/tiger.png"
                     alt="Tiger"
-                    className="h-16 w-auto object-contain drop-shadow-lg"
-                    style={{ transform: "scaleX(-1)" }}
+                    className="h-20 w-auto object-contain drop-shadow-xl"
+                    animate={isPlaying ? {
+                      y: [0, -10, -2, -12, 0],
+                      scaleY: [1, 1.04, 0.97, 1.05, 1],
+                    } : { y: 0, scaleY: 1 }}
+                    transition={{ duration: 0.48, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
                   />
                 </motion.div>
 
                 {/* Deer */}
                 <motion.div
-                  className="absolute bottom-8 flex items-end -ml-6"
+                  className="absolute bottom-8 flex items-end -ml-10"
                   style={{ x: deerCurrentPos * scale }}
-                  animate={isPlaying ? {
-                    y: [0, -9, -1, -11, 0, -7, -2, -10, 0],
-                    rotate: [0, -1, 1, -2, 0, 2, -1, 1, 0],
-                  } : { y: 0, rotate: 0 }}
-                  transition={{ duration: 0.42, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <img
+                  <motion.img
                     src="/deer.png"
                     alt="Deer"
-                    className="h-14 w-auto object-contain drop-shadow-lg"
+                    className="h-16 w-auto object-contain drop-shadow-xl"
+                    animate={isPlaying ? {
+                      y: [0, -13, -1, -15, 0],
+                      scaleY: [1, 1.05, 0.96, 1.06, 1],
+                    } : { y: 0, scaleY: 1 }}
+                    transition={{ duration: 0.36, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
                   />
                 </motion.div>
 
