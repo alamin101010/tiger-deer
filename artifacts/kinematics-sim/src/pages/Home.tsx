@@ -232,7 +232,7 @@ export default function Home() {
           <div className="lg:col-span-8 space-y-6">
             
             {/* Animation Canvas */}
-            <Card className="border-border/50 bg-black/20 overflow-hidden relative">
+            <Card className="border-border/50 overflow-hidden relative" style={{ background: "linear-gradient(to bottom, #1a1209 0%, #2d1f08 35%, #3d2b0a 60%, #4a3510 100%)" }}>
               <div className="absolute top-4 right-4 z-10 flex gap-2">
                 {isPlaying ? (
                   <Button variant="secondary" size="sm" onClick={handlePause}>Pause</Button>
@@ -247,58 +247,121 @@ export default function Home() {
               </div>
 
               <div className="absolute top-4 left-4 z-10">
-                <div className="font-mono text-xl font-bold bg-background/80 backdrop-blur px-3 py-1 rounded border border-border/50">
+                <div className="font-mono text-xl font-bold bg-black/60 backdrop-blur px-3 py-1 rounded border border-amber-500/30 text-amber-300">
                   T: {currentTime.toFixed(2)}s
                 </div>
               </div>
 
-              <div className="h-64 w-full relative flex items-end pb-8 px-8 border-b-2 border-border/50">
-                {/* Track markings */}
-                <div className="absolute bottom-0 left-8 right-8 flex justify-between text-xs font-mono text-muted-foreground pb-2">
-                  <span>0m</span>
-                  <span>{(trackWidth/scale).toFixed(0)}m</span>
-                </div>
+              <div className="h-72 w-full relative overflow-hidden">
+                {/* Sky gradient layer */}
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, #0d0a05 0%, #1a1005 30%, #2a1a06 55%, #3a2808 75%, #4a3510 100%)" }} />
+
+                {/* Distant tree silhouettes */}
+                <svg className="absolute bottom-24 left-0 right-0 w-full" height="60" viewBox="0 0 800 60" preserveAspectRatio="none">
+                  <ellipse cx="60" cy="55" rx="28" ry="22" fill="#1a1005" />
+                  <rect x="57" y="38" width="6" height="20" fill="#1a1005" />
+                  <ellipse cx="140" cy="52" rx="20" ry="18" fill="#1c1206" />
+                  <rect x="137" y="36" width="6" height="18" fill="#1c1206" />
+                  <ellipse cx="250" cy="56" rx="32" ry="24" fill="#191004" />
+                  <rect x="246" y="36" width="8" height="22" fill="#191004" />
+                  <ellipse cx="380" cy="53" rx="24" ry="19" fill="#1a1005" />
+                  <rect x="377" y="36" width="6" height="19" fill="#1a1005" />
+                  <ellipse cx="490" cy="55" rx="26" ry="21" fill="#1c1206" />
+                  <rect x="487" y="37" width="6" height="20" fill="#1c1206" />
+                  <ellipse cx="620" cy="52" rx="30" ry="22" fill="#191004" />
+                  <rect x="617" y="33" width="7" height="21" fill="#191004" />
+                  <ellipse cx="740" cy="56" rx="22" ry="17" fill="#1a1005" />
+                  <rect x="737" y="41" width="6" height="17" fill="#1a1005" />
+                </svg>
+
+                {/* Ground — dusty savanna dirt */}
+                <div className="absolute bottom-0 left-0 right-0 h-24" style={{ background: "linear-gradient(to bottom, #5c3d10 0%, #6b4812 40%, #7a5218 80%, #5a3d0e 100%)" }} />
+
+                {/* Ground texture lines */}
+                <svg className="absolute bottom-0 left-0 right-0 w-full" height="24" viewBox="0 0 800 24" preserveAspectRatio="none">
+                  <path d="M0 8 Q100 6 200 9 Q300 12 400 8 Q500 5 600 9 Q700 12 800 8" stroke="#8a6320" strokeWidth="1" fill="none" opacity="0.4" />
+                  <path d="M0 16 Q150 13 300 17 Q450 20 600 15 Q700 13 800 16" stroke="#7a5218" strokeWidth="1" fill="none" opacity="0.3" />
+                </svg>
+
+                {/* Sparse dry grass tufts */}
+                <svg className="absolute bottom-20 left-0 right-0 w-full" height="20" viewBox="0 0 800 20" preserveAspectRatio="none">
+                  {[30,90,160,240,310,420,500,580,660,730].map((x, i) => (
+                    <g key={i} transform={`translate(${x}, 18)`}>
+                      <line x1="0" y1="0" x2="-3" y2="-12" stroke="#8a6820" strokeWidth="1.5" opacity="0.6" />
+                      <line x1="0" y1="0" x2="0" y2="-14" stroke="#9a7520" strokeWidth="1.5" opacity="0.7" />
+                      <line x1="0" y1="0" x2="3" y2="-11" stroke="#8a6820" strokeWidth="1.5" opacity="0.6" />
+                    </g>
+                  ))}
+                </svg>
+
+                {/* Dust cloud under tiger when running */}
+                {isPlaying && currentTime > delay && (
+                  <motion.div
+                    className="absolute"
+                    style={{ left: tigerCurrentPos * scale - 30, bottom: 94 }}
+                    animate={{ opacity: [0.5, 0.25, 0.5], scaleX: [1, 1.4, 1] }}
+                    transition={{ duration: 0.3, repeat: Infinity }}
+                  >
+                    <svg width="60" height="18" viewBox="0 0 60 18">
+                      <ellipse cx="20" cy="14" rx="16" ry="6" fill="#a07828" opacity="0.35" />
+                      <ellipse cx="38" cy="12" rx="12" ry="4" fill="#b08030" opacity="0.25" />
+                    </svg>
+                  </motion.div>
+                )}
+
+                {/* Dust cloud under deer when running */}
+                {isPlaying && (
+                  <motion.div
+                    className="absolute"
+                    style={{ left: deerCurrentPos * scale - 20, bottom: 94 }}
+                    animate={{ opacity: [0.4, 0.2, 0.4], scaleX: [1, 1.3, 1] }}
+                    transition={{ duration: 0.22, repeat: Infinity }}
+                  >
+                    <svg width="50" height="14" viewBox="0 0 50 14">
+                      <ellipse cx="18" cy="11" rx="14" ry="5" fill="#a07828" opacity="0.3" />
+                      <ellipse cx="32" cy="9" rx="10" ry="3" fill="#b08030" opacity="0.2" />
+                    </svg>
+                  </motion.div>
+                )}
 
                 {/* Tiger */}
                 <motion.div
-                  className="absolute bottom-8 flex items-end -ml-12"
-                  style={{ x: tigerCurrentPos * scale }}
+                  className="absolute flex items-end"
+                  style={{ x: tigerCurrentPos * scale, bottom: 92, marginLeft: -50 }}
                 >
-                  <motion.img
+                  <img
                     src="/tiger.gif"
                     alt="Tiger"
-                    className="h-20 w-auto object-contain drop-shadow-xl"
-                    animate={isPlaying ? {
-                      y: [0, -10, -2, -12, 0],
-                      scaleY: [1, 1.04, 0.97, 1.05, 1],
-                    } : { y: 0, scaleY: 1 }}
-                    transition={{ duration: 0.48, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
+                    className="h-24 w-auto object-contain"
+                    style={{ filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.8))" }}
                   />
                 </motion.div>
 
                 {/* Deer */}
                 <motion.div
-                  className="absolute bottom-8 flex items-end -ml-10"
-                  style={{ x: deerCurrentPos * scale }}
+                  className="absolute flex items-end"
+                  style={{ x: deerCurrentPos * scale, bottom: 92, marginLeft: -40 }}
                 >
-                  <motion.img
+                  <img
                     src="/deer.gif"
                     alt="Deer"
-                    className="h-16 w-auto object-contain drop-shadow-xl"
-                    animate={isPlaying ? {
-                      y: [0, -13, -1, -15, 0],
-                      scaleY: [1, 1.05, 0.96, 1.06, 1],
-                    } : { y: 0, scaleY: 1 }}
-                    transition={{ duration: 0.36, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
+                    className="h-20 w-auto object-contain"
+                    style={{ filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.8))" }}
                   />
                 </motion.div>
+
+                {/* Distance markers */}
+                <div className="absolute bottom-2 left-4 right-4 flex justify-between text-xs font-mono text-amber-700/70">
+                  <span>0 m</span>
+                  <span>{(trackWidth/scale).toFixed(0)} m</span>
+                </div>
 
                 {/* Interception marker */}
                 {math.caught && currentTime >= math.total_time && (
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.5 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="absolute bottom-16 -ml-16 bg-red-500/20 text-red-500 border border-red-500/50 px-3 py-1 rounded font-bold tracking-widest text-sm flex items-center gap-1"
+                    className="absolute bottom-28 -ml-16 bg-red-500/20 text-red-400 border border-red-500/50 px-3 py-1 rounded font-bold tracking-widest text-sm flex items-center gap-1"
                     style={{ x: math.capture_dist * scale }}
                   >
                     <CheckCircle2 className="w-4 h-4" /> CAUGHT
@@ -310,7 +373,7 @@ export default function Home() {
                   <motion.div 
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary/20 text-secondary border border-secondary/50 px-4 py-2 rounded font-bold tracking-widest flex items-center gap-2"
+                    className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-teal-900/50 text-teal-300 border border-teal-500/50 px-4 py-2 rounded font-bold tracking-widest flex items-center gap-2"
                   >
                     <AlertTriangle className="w-5 h-5" /> ESCAPED (STAMINA DEPLETED)
                   </motion.div>
