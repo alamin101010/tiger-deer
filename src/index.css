@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
-  --color-border: hsl(var(--border));
+  --color-border: hsl(var(--border-hsl));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
@@ -35,12 +35,17 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
 
   --color-ten-red: var(--ten-red);
-  --color-ten-green: var(--success);
+  --color-ten-red-dark: var(--ten-red-dark);
+  --color-ten-red-deep: var(--ten-red-deep);
   --color-ten-ink: var(--ten-ink);
+  --color-ten-green: var(--success);
+  --color-ten-green-dk: var(--success-dark);
+  --color-ten-info: var(--info);
 
   --font-sans: var(--font-sans);
   --font-bangla: var(--font-bangla);
 
+  --radius-xs: var(--r-xs);
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
   --radius-lg: var(--r-lg);
@@ -49,16 +54,30 @@
 }
 
 :root {
-  /* ---------- 10MS Design System Tokens ---------- */
-  --ten-red: #E8001D;
-  --ten-red-dark: #931212;
-  --ten-ink: #111827;
-  --success: #1CAB55;
-  --success-dark: #0E7B4F;
-  --info: #274FE3;
+  /* ---------- Brand ---------- */
+  --ten-red:        #E8001D;
+  --ten-red-dark:   #931212;
+  --ten-red-deep:   #721111;
+  --ten-red-accent: #A51E35;
+  --ten-red-soft:   #F14545;
+  --ten-black:      #000000;
+  --ten-white:      #FFFFFF;
+  --ten-ink:        #111827;
 
-  /* Neutrals */
-  --gray-50: #F9FAFB;
+  /* ---------- Semantic ---------- */
+  --success:        #1CAB55;
+  --success-dark:   #0E7B4F;
+  --success-deep:   #149353;
+  --success-text:   #1B9E66;
+  --warn:           #EA580C;
+  --warn-deep:      #A23F00;
+  --info:           #274FE3;
+  --info-soft:      #AFC3E6;
+  --premium-gold-1: #FFEAB4;
+  --premium-gold-2: #E7B946;
+
+  /* ---------- Neutrals ---------- */
+  --gray-50:  #F9FAFB;
   --gray-100: #F3F4F6;
   --gray-200: #E5E7EB;
   --gray-300: #D1D5DB;
@@ -69,52 +88,94 @@
   --gray-800: #1F2937;
   --gray-900: #111827;
 
-  /* Semantic Mappings */
-  --background: 0 0% 100%; /* White background */
-  --foreground: 222 47% 11%; /* ten-ink approx */
+  /* ---------- Surfaces ---------- */
+  --bg:             var(--ten-white);
+  --bg-muted:       var(--gray-100);
+  --bg-inverse:     #0B1117;
+  --surface-card:   var(--ten-white);
+  --surface-subtle: #EEF2F4;
+  --surface-info:   #D8F3FF;
+  --border:         var(--gray-200);
+  --border-strong:  var(--gray-300);
 
-  --border: 220 13% 91%; /* gray-200 */
-  
+  /* ---------- Foreground roles ---------- */
+  --fg-1: var(--gray-900);
+  --fg-2: var(--gray-600);
+  --fg-3: var(--gray-500);
+  --fg-muted: var(--gray-400);
+  --fg-on-brand: var(--ten-white);
+  --fg-link: var(--info);
+
+  /* ---------- Typography ---------- */
+  --font-sans:    'Inter', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --font-bangla:  'Hind Siliguri', 'Noto Sans Bengali', 'Anek Bangla', 'Inter', sans-serif;
+  --font-display: 'Inter', 'Hind Siliguri', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-display:  28px;
+  --fs-h1:       22px;
+  --fs-h2:       20px;
+  --fs-h3:       18px;
+  --fs-body:     16px;
+  --fs-body-sm:  14px;
+  --fs-caption:  12px;
+  --fs-micro:    11px;
+
+  /* ---------- Radii ---------- */
+  --r-xs:   4px;
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-pill: 1000px;
+
+  /* ---------- Spacing ---------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-7:  32px;
+  --s-8:  40px;
+  --s-10: 64px;
+
+  /* ---------- Shadows ---------- */
+  --sh-card:      0 1px 2px rgba(17, 24, 39, 0.04),
+                  0 1px 3px rgba(17, 24, 39, 0.06);
+  --sh-raised:    0 4px 12px rgba(17, 24, 39, 0.08);
+  --sh-nav:       0 -4px 20px rgba(0, 0, 0, 0.05);
+  --sh-inset-btn: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in:  cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+
+  /* For shadcn compatibility */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --border-hsl: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 0 100% 45%;
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
   --card-border: 220 13% 91%;
-
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
   --popover-border: 220 13% 91%;
-
-  --primary: 142 71% 39%; /* success green #1CAB55 */
+  --primary: 142 71% 39%;
   --primary-foreground: 0 0% 100%;
-
-  --secondary: 0 100% 45%; /* ten-red #E8001D */
+  --secondary: 0 100% 45%;
   --secondary-foreground: 0 0% 100%;
-
-  --muted: 210 40% 96.1%; /* gray-100 */
-  --muted-foreground: 215.4 16.3% 46.9%; /* gray-500 */
-
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
   --accent: 210 40% 96.1%;
   --accent-foreground: 222.2 47.4% 11.2%;
-
-  --destructive: 0 100% 45%; /* red */
+  --destructive: 0 100% 45%;
   --destructive-foreground: 210 40% 98%;
-
-  --input: 220 13% 91%;
-  --ring: 0 100% 45%; /* red ring */
-
-  /* Typography */
-  --font-sans: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
-  --font-bangla: 'Hind Siliguri', 'Noto Sans Bengali', 'Inter', sans-serif;
-
-  /* Radii */
-  --r-xs: 4px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 24px;
-  --r-pill: 1000px;
-
-  /* Shadows */
-  --sh-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06);
 }
 
 @layer base {

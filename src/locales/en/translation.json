@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "title": "Tiger vs. Deer Physics Simulator | SSC Kinematics",
+    "description": "Master the classic Tiger and Deer motion problem! Adjust speed and acceleration to see real-time graphs, live animations, and step-by-step mathematical solutions."
+  },
+  "header": {
+    "title": "Tiger vs. Deer: Physics Simulator",
+    "subtitle": "The Great Chase: SSC Kinematics & NCTB Problem Solver",
+    "estTime": "Estimated Completion Time: ~5 Minutes"
+  },
+  "badges": {
+    "tiger": "Tiger (বাঘ)",
+    "deer": "Deer (হরিণ)",
+    "estTime": "~5 Mins"
+  },
+  "simulation": {
+    "running": "Simulation running...",
+    "view": "Simulation view",
+    "pause": "Pause",
+    "play": "Start",
+    "elapsedTime": "Elapsed time",
+    "caught": "Caught!",
+    "escaped": "Escaped!",
+    "tigerAlt": "Tiger",
+    "deerAlt": "Deer"
+  },
+  "params": {
+    "title": "Adjust parameters",
+    "description": "Set up the simulation however you like",
+    "initialDistance": "Initial distance (s₀)",
+    "deerVelocity": "Deer velocity (v)",
+    "tigerAcceleration": "Tiger acceleration (a)",
+    "reactionDelay": "Reaction delay (τ)",
+    "staminaLimit": "Stamina limit",
+    "staminaHint": "How long can the tiger run?",
+    "maxTime": "Max time"
+  },
+  "report": {
+    "title": "Simulation report",
+    "initialGap": "Initial gap",
+    "deerSpeed": "Deer speed",
+    "tigerAccel": "Tiger acceleration",
+    "catchTime": "Catch time",
+    "distanceTraveled": "Distance traveled",
+    "result": "Result",
+    "caught": "Caught",
+    "escaped": "Escaped",
+    "analyzing": "Analyzing data...",
+    "maxTime": "> Max time",
+    "na": "N/A"
+  },
+  "chart": {
+    "title": "Position vs. time graph",
+    "tiger": "Tiger",
+    "deer": "Deer",
+    "intercept": "Intercept"
+  },
+  "solution": {
+    "title": "Step-by-step solution",
+    "button": "Step-by-step solution",
+    "problemLabel": "Problem statement",
+    "problem": "A tiger starts from rest and chases a deer located <red>{{s0}}</red> meters ahead with uniform acceleration of <red>{{a}}</red> m/s². The deer moves at constant velocity of <green>{{v}}</green> m/s in the same direction. <question>Can the tiger catch the deer?</question> Explain mathematically.",
+    "analysisLabel": "Mathematical analysis & solution",
+    "debugTime": "Time: {{time}}s",
+    "debugTiger": "Tiger: {{pos}}m",
+    "debugDeer": "Deer: {{pos}}m",
+    "assumeTime": "Let <0></0> be the time when the tiger catches the deer.",
+    "deerDistance": "Distance traveled by the deer:",
+    "tigerDistance": "Distance traveled by the tiger:",
+    "conditionIntro": "At catch, the distance difference equals <0></0> meters. That is:",
+    "quadraticIntro": "This is a quadratic equation of the form <0></0>, where",
+    "discriminant": "Discriminant, <0></0>",
+    "realSolution": "Since <0></0>, the equation has real solutions.",
+    "positiveOnly": "(Only the positive root is physically valid)",
+    "noCatch": "Since the discriminant is negative, the tiger can never catch the deer.",
+    "resultAnalysis": "Result analysis:",
+    "staminaEscape": "The deer will escape!",
+    "staminaExplain": "The tiger needs <0></0> seconds to catch the deer, but its maximum running capacity (stamina limit) is only <1></1> seconds. The tiger will tire and stop, and the deer will escape.",
+    "willCatch": "The tiger can catch the deer.",
+    "catchExplain": "The tiger runs for <0></0> seconds, covering <1></1> meters to catch the deer.",
+    "timeUnit": " sec"
+  },
+  "tour": {
+    "next": "Next",
+    "back": "Back",
+    "last": "Finish",
+    "skip": "Skip",
+    "step1_title": "Welcome to the Simulator!",
+    "step1_content": "This interactive tool lets you visualize and solve the classic Tiger and Deer kinematics problem from the NCTB curriculum.",
+    "step2_title": "Simulation View",
+    "step2_content": "Watch the chase unfold in real-time! The animations and timer respond to your physics parameters.",
+    "step3_title": "Adjust Parameters",
+    "step3_content": "Change the initial distance, speeds, and acceleration here. Toggle the stamina limit to see how biology affects physics!",
+    "step4_title": "Live Analytics Report",
+    "step4_content": "As the simulation runs, this report card calculates the exact catch time and distance traveled.",
+    "step5_title": "Position vs. Time Graph",
+    "step5_content": "This s-t graph plots the linear motion of the deer and the quadratic acceleration of the tiger to find their intersection.",
+    "step6_title": "Step-by-Step Solution",
+    "step6_content": "Click here to see the full mathematical derivation with quadratic equations and discriminant analysis!"
+  },
+  "notFound": {
+    "title": "404 — Page not found",
+    "description": "Did you forget to add the page to the router?"
+  }
+}
