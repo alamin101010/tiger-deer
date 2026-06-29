@@ -15,7 +15,7 @@ import { formatNumber, toLocaleDigits } from "@/lib/format";
 import 'katex/dist/katex.min.css';
 import { InlineMath, BlockMath } from 'react-katex';
 
-import { Joyride, Step, CallBackProps } from 'react-joyride';
+import { Joyride, Step, EventData } from 'react-joyride';
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -49,10 +49,9 @@ export default function Home() {
     }
   }, []);
 
-  const handleJoyrideCallback = (data: CallBackProps) => {
-    const { status, action } = data;
-    const finishedStatuses = ['finished', 'skipped'];
-    if (finishedStatuses.includes(status) || action === 'close') {
+  const handleJoyrideEvent = (data: EventData) => {
+    const { status } = data;
+    if (status === 'finished' || status === 'skipped') {
       setRunTour(false);
       localStorage.setItem('kis-tour-seen', 'true');
     }
@@ -252,21 +251,21 @@ export default function Home() {
         steps={tourSteps}
         run={runTour}
         continuous={true}
-        showSkipButton={true}
-        showProgress={true}
-        callback={handleJoyrideCallback}
-        disableOverlayClose={true}
-        spotlightPadding={4}
+        onEvent={handleJoyrideEvent}
+        options={{
+          buttons: ['back', 'close', 'primary', 'skip'],
+          showProgress: true,
+          overlayClickAction: false,
+          spotlightPadding: 4,
+          primaryColor: '#1CAB55',
+          textColor: '#0d0a05',
+          zIndex: 1000,
+        }}
         styles={{
-          options: {
-            primaryColor: '#1CAB55',
-            textColor: '#0d0a05',
-            zIndex: 1000,
-          },
           tooltipContainer: {
             textAlign: 'left'
           },
-          buttonNext: {
+          buttonPrimary: {
             backgroundColor: '#1CAB55',
             fontFamily: 'inherit',
             fontWeight: 600,
