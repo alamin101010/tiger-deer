@@ -231,3 +231,19 @@
 .btn-primary-10ms:active {
   transform: scale(0.98);
 }
+
+/* KaTeX mobile readability: smaller math + per-equation scroll safety net */
+@media (max-width: 767px) {
+  .katex {
+    font-size: 0.92em;
+  }
+  .katex-display {
+    margin: 0.4em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+  }
+  .katex-display::-webkit-scrollbar {
+    height: 4px;
+  }
+}
