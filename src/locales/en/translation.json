@@ -58,30 +58,6 @@
     "catchExplain": "The tiger runs for <0></0> seconds, covering <1></1> meters to catch the deer.",
     "timeUnit": " sec"
   },
-  "guide": {
-    "title": "Welcome to the Simulator!",
-    "subtitle": "Tiger, Deer & Kinematics — NCTB physics made fun",
-    "whatTitle": "What can you do?",
-    "f1_title": "Live Simulation",
-    "f1_desc": "Move the sliders and watch the chase animate instantly",
-    "f2_title": "Step-by-step Solution",
-    "f2_desc": "Full quadratic derivation with discriminant analysis",
-    "f3_title": "Realistic Limits",
-    "f3_desc": "Tiger's 25 m/s top speed and 500 m endurance included",
-    "f4_title": "Instant Outcome",
-    "f4_desc": "See caught or escaped the moment the chase ends",
-    "presetsTitle": "Quick Scenarios (Presets)",
-    "p1_title": "Easy Catch",
-    "p1_desc": "Slow deer, energetic tiger — the classic textbook result",
-    "p2_title": "Speedy Escape",
-    "p2_desc": "Deer outruns the tiger's 25 m/s limit",
-    "p3_title": "Thriller Chase",
-    "p3_desc": "A long pursuit ending in a dramatic catch",
-    "p4_title": "Endurance Test",
-    "p4_desc": "The chase crosses 500 m — the tiger gives up",
-    "cta": "Got it — start simulating",
-    "open": "Guide"
-  },
   "notFound": {
     "title": "404 — Page not found",
     "description": "Did you forget to add the page to the router?"

@@ -3,8 +3,7 @@ import { motion, useAnimationFrame, AnimatePresence } from "framer-motion";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Play, RefreshCw, AlertTriangle, CheckCircle2, Pause, Calculator, X, Zap, GraduationCap, Sparkles, ChevronRight, ChevronDown, HelpCircle, Menu } from "lucide-react";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { Play, RefreshCw, AlertTriangle, CheckCircle2, Pause, Calculator, ChevronDown } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 import LanguageToggle from "@/components/LanguageToggle";
 import { formatNumber, toLocaleDigits } from "@/lib/format";
@@ -17,7 +16,7 @@ import { InlineMath, BlockMath } from 'react-katex';
 const V_TIGER_MAX = 25;   // m/s (~90 km/h)
 const S_TIGER_MAX = 500;  // m (max distance a tiger can sustain a sprint)
 
-// Quick presets for the guide modal (s0 = initial gap, v = deer velocity, a = tiger acceleration)
+// Quick presets, selectable via the ?preset= URL param (s0 = initial gap, v = deer velocity, a = tiger acceleration)
 const PRESETS = [
   { key: "p1", s0: 100, v: 10, a: 5 },
   { key: "p2", s0: 150, v: 27, a: 4 },
@@ -88,42 +87,6 @@ export default function Home() {
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
-
-  // Guide Modal State
-  const [showGuide, setShowGuide] = useState(false);
-
-  useEffect(() => {
-    if (!localStorage.getItem('kis-tour-seen')) {
-      const id = setTimeout(() => setShowGuide(true), 800);
-      return () => clearTimeout(id);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = showGuide ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [showGuide]);
-
-  const closeGuide = () => {
-    setShowGuide(false);
-    localStorage.setItem('kis-tour-seen', 'true');
-  };
-
-  const applyPreset = (preset: (typeof PRESETS)[number]) => {
-    setS0(preset.s0);
-    setV(preset.v);
-    setA(preset.a);
-    closeGuide();
-  };
-
-  useEffect(() => {
-    if (!showGuide) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeGuide();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [showGuide]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -304,96 +267,8 @@ export default function Home() {
   // Coordinate helper
   const getX = (pos: number) => leftMargin + (pos - viewStart) * scale;
 
-  const guideFeatures = [
-    { icon: Zap, titleKey: "guide.f1_title", descKey: "guide.f1_desc" },
-    { icon: GraduationCap, titleKey: "guide.f2_title", descKey: "guide.f2_desc" },
-    { icon: Sparkles, titleKey: "guide.f3_title", descKey: "guide.f3_desc" },
-    { icon: Play, titleKey: "guide.f4_title", descKey: "guide.f4_desc" },
-  ];
-
   return (
     <div className="min-h-screen bg-gray-50 text-ten-ink font-sans selection:bg-ten-red/10">
-      {/* Guide Modal */}
-      <AnimatePresence>
-        {showGuide && (
-          <motion.div
-            className="fixed inset-0 z-[999] flex items-center justify-center p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-          >
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeGuide} />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ type: 'spring', damping: 24, stiffness: 300 }}
-              className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
-            >
-              {/* Red header */}
-              <div
-                className="relative px-6 pt-8 pb-7 text-center text-white shrink-0"
-                style={{ background: "linear-gradient(135deg, #9f0712 0%, #c40018 40%, #E8001D 75%, #fb2c3f 100%)" }}
-              >
-                <button
-                  onClick={closeGuide}
-                  aria-label="Close"
-                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-                <h2 className={`text-2xl font-black tracking-tight ${bn}`}>{t("guide.title")}</h2>
-                <p className={`mt-2 text-sm text-white/85 ${bn}`}>{t("guide.subtitle")}</p>
-              </div>
-
-              {/* Body */}
-              <div className={`flex-1 overflow-y-auto p-5 md:p-6 space-y-5 ${bn}`}>
-                <h3 className="text-base font-extrabold">{t("guide.whatTitle")}</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {guideFeatures.map(({ icon: Icon, titleKey, descKey }) => (
-                    <div key={titleKey} className="flex items-start gap-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                      <div className="w-10 h-10 shrink-0 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-ten-red" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold leading-snug">{t(titleKey)}</p>
-                        <p className="text-xs text-gray-500 leading-relaxed mt-0.5">{t(descKey)}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <h3 className="text-base font-extrabold">{t("guide.presetsTitle")}</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {PRESETS.map((preset) => (
-                    <button
-                      key={preset.key}
-                      onClick={() => applyPreset(preset)}
-                      className="text-left p-4 rounded-2xl bg-white border border-gray-200 hover:border-ten-red/50 hover:bg-ten-red/[0.03] active:scale-[0.98] transition-all"
-                    >
-                      <p className="text-sm font-bold leading-snug">{t(`guide.${preset.key}_title`)}</p>
-                      <p className="text-xs text-gray-500 leading-relaxed mt-1">{t(`guide.${preset.key}_desc`)}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* CTA */}
-              <div className="p-5 pt-0 md:p-6 md:pt-0 shrink-0">
-                <button
-                  onClick={closeGuide}
-                  className={`w-full h-12 rounded-2xl bg-ten-red hover:bg-[#b80016] active:scale-[0.99] transition-all text-white font-extrabold text-base flex items-center justify-center gap-1.5 shadow-lg shadow-ten-red/25 ${bn}`}
-                >
-                  {t("guide.cta")}
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-4 md:space-y-6">
 
         {/* Compact Sticky Header */}
@@ -408,42 +283,7 @@ export default function Home() {
             <div className="h-5 w-px bg-gray-200 hidden sm:block shrink-0" />
           </div>
           <nav aria-label={t("header.title")} className="flex items-center gap-2 shrink-0">
-            <Button
-              onClick={() => setShowGuide(true)}
-              variant="outline"
-              size="sm"
-              aria-label={t("guide.open")}
-              className={`hidden sm:inline-flex h-8 rounded-full border-gray-300 hover:border-ten-red hover:text-ten-red text-xs ${bn}`}
-            >
-              <HelpCircle className="w-4 h-4 mr-1.5" /> {t("guide.open")}
-            </Button>
-            <div className="hidden sm:block">
-              <LanguageToggle />
-            </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Menu"
-                  className="sm:hidden h-8 w-8 rounded-full border-gray-300 hover:border-ten-red hover:text-ten-red"
-                >
-                  <Menu className="w-4 h-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl border-gray-200 shadow-lg min-w-[140px]">
-                <DropdownMenuItem
-                  onClick={() => setShowGuide(true)}
-                  className={`gap-2 text-sm cursor-pointer py-2.5 ${bn}`}
-                >
-                  <HelpCircle className="w-4 h-4 text-gray-500" /> {t("guide.open")}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <div className="px-2 py-2">
-                  <LanguageToggle />
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <LanguageToggle />
           </nav>
         </header>
 
